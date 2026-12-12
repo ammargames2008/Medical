@@ -48,7 +48,7 @@ jobs:
             <uses-permission android:name="android.permission.RECORD_AUDIO"/>
             <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
             <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-            <application android:label="مساعدك الطبي" android:icon="@android:drawable/sym_def_app_icon" android:theme="@android:style/Theme.Material.NoActionBar">
+            <application android:label="مساعدك الطبي" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize"
                 android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
                 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -218,6 +218,8 @@ jobs:
           ITRzZm9v26qA0lVCN2/aoskT8w98f411ivGOEQQUAHKQaW1v935Ta1t7/gtNBtiuFBYCAicQ
           EOF
           mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           html=$(ls -t *.html | sort -V | tail -n 1)
           test -n "$html" || { echo "No HTML file uploaded"; exit 1; }
           cp "$html" app/src/main/assets/index.html

@@ -218,14 +218,13 @@ jobs:
           ITRzZm9v26qA0lVCN2/aoskT8w98f411ivGOEQQUAHKQaW1v935Ta1t7/gtNBtiuFBYCAicQ
           EOF
           mkdir -p app/src/main/assets
-          mkdir -p app/src/main/res/mipmap-xxxhdpi app/src/main/res/mipmap-anydpi-v26
-          IM=$(command -v magick || command -v convert)
-          $IM icon.png -resize 432x432^ -gravity center -extent 432x432 -blur 0x20 app/src/main/res/mipmap-xxxhdpi/ic_bg.png
-          $IM icon.png -resize 288x288 -background none -gravity center -extent 432x432 app/src/main/res/mipmap-xxxhdpi/ic_fg.png
+          mkdir -p app/src/main/res/mipmap-xxxhdpi app/src/main/res/mipmap-anydpi-v26 app/src/main/res/drawable-nodpi
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp icon.png app/src/main/res/drawable-nodpi/ic_bg.png
           cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@mipmap/ic_bg"/>
-            <foreground android:drawable="@mipmap/ic_fg"/>
+            <background android:drawable="@drawable/ic_bg"/>
+            <foreground android:drawable="@android:color/transparent"/>
           </adaptive-icon>
           EOF
           html=$(ls -t *.html | sort -V | tail -n 1)

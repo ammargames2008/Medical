@@ -261,14 +261,13 @@ jobs:
           cov = base.resize((max(S, round(base.width * k)), max(S, round(base.height * k))), Image.LANCZOS)
           l, t = (cov.width - S) // 2, (cov.height - S) // 2
           cov = cov.crop((l, t, l + S, t + S)).filter(ImageFilter.GaussianBlur(26))
-          art.thumbnail((SAFE, SAFE), Image.LANCZOS)
-          # feather the artwork edges so they melt into the blurred background
-          m = Image.new("L", art.size, 0)
-          ImageDraw.Draw(m).rectangle((10, 10, art.width - 11, art.height - 11), fill=255)
-          m = m.filter(ImageFilter.GaussianBlur(6))
-          art.putalpha(ImageChops.multiply(art.getchannel("A"), m))
+          # fill the whole visible icon area with the picture itself: crop to a square (slightly biased to the top, where
+          # the title/face usually are) instead of leaving side bars
+          from PIL import ImageOps
+          SQ = 330
+          tile = ImageOps.fit(base, (SQ, SQ), Image.LANCZOS, centering=(0.5, 0.42))
           fg = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-          fg.alpha_composite(art, ((S - art.width) // 2, (S - art.height) // 2))
+          fg.alpha_composite(tile, ((S - SQ) // 2, (S - SQ) // 2))
           os.makedirs("app/src/main/res/drawable-nodpi", exist_ok=True)
           os.makedirs("app/src/main/res/mipmap-xxxhdpi", exist_ok=True)
           os.makedirs("app/src/main/res/values", exist_ok=True)
@@ -277,7 +276,7 @@ jobs:
           leg = cov.copy(); leg.alpha_composite(fg)
           leg.resize((192, 192), Image.LANCZOS).save("app/src/main/res/mipmap-xxxhdpi/ic_launcher.png")
           open("app/src/main/res/values/colors.xml", "w").write('<resources><color name="ic_bg">#%02x%02x%02x</color></resources>\n' % bg)
-          print("bg", bg, "art", art.size, "trimmed from", box)
+          print("bg", bg, "art", base.size, "trimmed from", box)
           PY
           cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">

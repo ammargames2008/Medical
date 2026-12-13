@@ -34,7 +34,7 @@ jobs:
           android {
             namespace "com.medical.assistant"
             compileSdk 35
-            defaultConfig { applicationId "com.medical.assistant"; minSdk 29; targetSdk 34; versionCode 1; versionName "1.0" }
+            defaultConfig { applicationId "com.medical.assistant"; minSdk 29; targetSdk 34; versionCode ${{ github.run_number }}; versionName "1.0" }
             signingConfigs { debug { storeFile file("../app.p12"); storePassword "android"; keyAlias "app"; keyPassword "android"; storeType "pkcs12" } }
           }
           dependencies { implementation "androidx.webkit:webkit:1.12.1" }
@@ -168,10 +168,54 @@ jobs:
             @Override protected void onDestroy() { tts.shutdown(); super.onDestroy(); }
           }
           EOF
-          # Generate the signing key at build time (no embedded keystore needed)
-          keytool -genkeypair -keystore app.p12 -storetype pkcs12 -alias app \
-            -storepass android -keypass android -keyalg RSA -keysize 2048 \
-            -validity 10000 -dname "CN=Medical Assistant"
+          # Fixed signing key (same as your previous builds) so the APK always updates over the installed app
+          base64 -d > app.p12 <<'EOF'
+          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
+          EOF
           # App icon: icon.png (any size/shape) -> trimmed, centered, never cropped or stretched on any device
           test -f icon.png || { echo "icon.png is missing from the repo root"; exit 1; }
           mkdir -p app/src/main/assets app/src/main/res/mipmap-anydpi-v26
